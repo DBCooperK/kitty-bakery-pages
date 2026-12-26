@@ -1,0 +1,113 @@
+:root {
+  --paper: #fffcf7;
+  --text: #403632;
+  --brown: #40251e;
+  --muted: #756157;
+  --line: #e9ddd1;
+  --green: #136555;
+  --berry: #a2364c;
+  background: var(--paper);
+  color: var(--text);
+  font: 100%/1.72 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body, ol, ul, p, h1, h2 { margin: 0; }
+body { overflow-wrap: anywhere; }
+.wrap { width: min(100% - 3.5rem, 64rem); margin-inline: auto; }
+a { color: var(--green); text-decoration-thickness: .065em; text-underline-offset: .21em; }
+a:hover, summary:hover { color: var(--berry); }
+:focus-visible { outline: .18rem solid var(--green); outline-offset: .25rem; border-radius: .1rem; }
+.skip { position: absolute; left: 1rem; top: -8rem; padding: .6rem 1rem; background: white; }
+.skip:focus { top: .8rem; }
+header { background: #fff7ea; border-bottom: 1px solid var(--line); }
+/* Echo the two alternating colors of the bakery canopy. */
+header::before {
+  content: ""; display: block; height: .7rem;
+  background: repeating-linear-gradient(90deg, #9bceb1 0 2rem, #ffe2ac 2rem 4rem);
+  mask: radial-gradient(ellipse 1.02rem .72rem at 50% 0, #000 96%, transparent) 50% 0 / 2rem 100%;
+}
+.masthead, .brand, .languages, footer, .contact, .links {
+  display: flex; align-items: center; flex-wrap: wrap;
+}
+.masthead { justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1.35rem 1.7rem; }
+.brand { gap: 1rem; flex-wrap: nowrap; color: var(--brown); }
+.brand img { border-radius: 22%; box-shadow: 0 2px 5px #69370120; }
+.brand b { display: block; font-size: 1.22rem; line-height: 1.35; font-weight: 720; }
+.brand small { font-size: .85rem; color: var(--muted); font-weight: 520; letter-spacing: .035em; }
+.brand span { margin: 0 .25rem; }
+.languages { gap: .25rem 1.4rem; }
+.languages a {
+  padding: .55rem 0; color: var(--muted); font-size: .95rem;
+  line-height: 1.5; border-bottom: 2px solid transparent; text-decoration: none;
+}
+.languages a[aria-current], .languages a:hover { color: var(--green); border-color: currentColor; }
+.languages a[aria-current] { font-weight: 700; }
+main { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); padding-block: 3.4rem 4rem; }
+.contents { position: sticky; top: 1.5rem; align-self: start; padding-top: .48rem; }
+.contents p { font-weight: 730; color: var(--brown); margin-bottom: .95rem; font-size: 1rem; }
+.contents details { display: none; }
+.contents ol, .links { padding: 0; list-style: none; }
+.contents a {
+  display: flex; align-items: baseline; gap: .8rem; padding-block: .55rem;
+  text-decoration: none; font-size: .95rem; color: var(--muted); font-weight: 540;
+}
+.contents a span { color: var(--berry); font-size: .78rem; font-variant-numeric: tabular-nums; font-weight: 630; }
+.contents a:hover { color: var(--green); text-decoration: underline; }
+article { max-width: 44rem; font-size: 1.06rem; scroll-margin-top: 2rem; }
+article:lang(zh) { line-height: 1.9; }
+h1, h2, strong { color: var(--brown); }
+h1 {
+  font: 700 clamp(2.25rem, 5vw, 3.4rem)/1.12 Georgia, "Times New Roman", serif;
+  letter-spacing: -.03em;
+}
+h1:lang(zh) { font-family: "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; letter-spacing: .025em; }
+.date { color: var(--muted); margin: .7rem 0 1.85rem; font-size: .93rem; }
+time { font-variant-numeric: tabular-nums; }
+.lead { font-size: 1.13rem; font-weight: 580; }
+p + p { margin-top: .85rem; }
+.contact {
+  margin-top: 1.4rem; gap: .22rem 1.15rem; padding: .85rem 1.2rem;
+  background: #faeee7; border-left: .24rem solid var(--berry); border-radius: 0 .5rem .5rem 0;
+  font-size: .99rem;
+}
+section { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+h2 { font-size: 1.38rem; line-height: 1.38; text-wrap: balance; margin-bottom: .85rem; }
+section:target h2 { color: var(--berry); }
+.links { gap: .5rem 1.45rem; margin-top: 1.1rem; font-size: .95rem; font-weight: 560; }
+.links a::after { content: " ↗" / ""; display: inline-block; text-decoration: none; padding-left: .2em; }
+footer { border-top: 1px solid var(--line); justify-content: space-between; gap: 1rem; color: var(--muted); padding-block: 1.65rem 2.6rem; font-size: .94rem; }
+footer small { font-size: .82rem; }
+@media (max-width: 52rem) {
+  .wrap { width: min(100% - 2.5rem, 43rem); }
+  main { display: flex; flex-direction: column; gap: 1.8rem; padding-block: 1.2rem 2.5rem; }
+  .contents { width: 100%; position: static; padding: 0; }
+  .contents p, .wide { display: none; }
+  .contents details { display: block; border-bottom: 1px solid var(--line); }
+  .contents summary { color: var(--green); font-weight: 650; cursor: pointer; padding: .3rem 0 .95rem; }
+  .contents ol { padding-bottom: .8rem; }
+  .masthead { padding-block: 1.15rem .95rem; }
+  .brand img { width: 3rem; height: 3rem; }
+  .brand b { font-size: 1.1rem; }
+  .brand { gap: .75rem; }
+  article { font-size: 1rem; }
+  .lead { font-size: 1.05rem; }
+  .date { margin-bottom: 1.4rem; }
+  .contact { padding: .8rem 1rem; }
+  h2 { font-size: 1.24rem; }
+  section { padding-top: 1.6rem; margin-top: 1.6rem; }
+}
+@media (max-width: 37rem) {
+  .languages { width: 100%; justify-content: space-between; }
+  .languages a { padding-inline: .25rem; }
+}
+@media (max-height: 30rem) {
+  .contents { position: static; }
+}
+@media print {
+  :root, header { background: white; color: black; font-size: 11pt; }
+  main, .wrap { display: block; width: 100%; padding-block: 1rem; }
+  header::before, .skip, nav, footer a, .brand img { display: none; }
+  article { max-width: none; }
+  h1, h2 { break-after: avoid; }
+  .contact, .links, footer { break-inside: avoid; }
+}
